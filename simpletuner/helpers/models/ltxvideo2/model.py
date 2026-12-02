@@ -364,14 +364,14 @@ class LTXVideo2(VideoModelFoundation):
         if self._resolve_ltx2_version() != "2.5":
             self.TEXT_ENCODER_CONFIGURATION = dict(self.TEXT_ENCODER_CONFIGURATION)
             return
-        from transformers import Gemma4ForConditionalGeneration
+        from transformers import AutoModelForCausalLM
 
         self.TEXT_ENCODER_CONFIGURATION = {
             "text_encoder": {
                 "name": "Gemma4",
                 "tokenizer": AutoTokenizer,
                 "use_fast": True,
-                "model": Gemma4ForConditionalGeneration,
+                "model": AutoModelForCausalLM,
             },
         }
 
